@@ -1,0 +1,668 @@
+import React, { useState } from 'react';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, SafeAreaView, StatusBar } from 'react-native';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
+
+const PURPLE = '#8B2D8F';
+const DARK_BG = '#1a1a2e';
+const CARD_BG = '#2d2d44';
+const TEXT_PRIMARY = '#FFFFFF';
+const TEXT_SECONDARY = '#B0B0B0';
+
+export default function App() {
+  const [activeTab, setActiveTab] = useState('home');
+  const [balanceVisible, setBalanceVisible] = useState(false);
+
+  return (
+    <SafeAreaView style={styles.container}>
+      <StatusBar barStyle="light-content" backgroundColor={DARK_BG} />
+      
+      {activeTab === 'home' && <HomeScreen balanceVisible={balanceVisible} setBalanceVisible={setBalanceVisible} />}
+      {activeTab === 'pix' && <PixScreen />}
+      {activeTab === 'pay' && <PayScreen />}
+      {activeTab === 'card' && <CardScreen />}
+      {activeTab === 'invest' && <InvestScreen />}
+
+      {/* Bottom Navigation */}
+      <View style={styles.bottomNav}>
+        <TouchableOpacity 
+          style={styles.navItem}
+          onPress={() => setActiveTab('home')}
+        >
+          <MaterialCommunityIcons 
+            name="home" 
+            size={24} 
+            color={activeTab === 'home' ? PURPLE : TEXT_SECONDARY} 
+          />
+          <Text style={[styles.navLabel, { color: activeTab === 'home' ? PURPLE : TEXT_SECONDARY }]}>Home</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity 
+          style={styles.navItem}
+          onPress={() => setActiveTab('pix')}
+        >
+          <MaterialCommunityIcons 
+            name="send" 
+            size={24} 
+            color={activeTab === 'pix' ? PURPLE : TEXT_SECONDARY} 
+          />
+          <Text style={[styles.navLabel, { color: activeTab === 'pix' ? PURPLE : TEXT_SECONDARY }]}>Pix</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity 
+          style={styles.navItem}
+          onPress={() => setActiveTab('pay')}
+        >
+          <MaterialCommunityIcons 
+            name="credit-card" 
+            size={24} 
+            color={activeTab === 'pay' ? PURPLE : TEXT_SECONDARY} 
+          />
+          <Text style={[styles.navLabel, { color: activeTab === 'pay' ? PURPLE : TEXT_SECONDARY }]}>Pagar</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity 
+          style={styles.navItem}
+          onPress={() => setActiveTab('card')}
+        >
+          <MaterialCommunityIcons 
+            name="wallet" 
+            size={24} 
+            color={activeTab === 'card' ? PURPLE : TEXT_SECONDARY} 
+          />
+          <Text style={[styles.navLabel, { color: activeTab === 'card' ? PURPLE : TEXT_SECONDARY }]}>Cartão</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity 
+          style={styles.navItem}
+          onPress={() => setActiveTab('invest')}
+        >
+          <MaterialCommunityIcons 
+            name="chart-line" 
+            size={24} 
+            color={activeTab === 'invest' ? PURPLE : TEXT_SECONDARY} 
+          />
+          <Text style={[styles.navLabel, { color: activeTab === 'invest' ? PURPLE : TEXT_SECONDARY }]}>Investir</Text>
+        </TouchableOpacity>
+      </View>
+    </SafeAreaView>
+  );
+}
+
+function HomeScreen({ balanceVisible, setBalanceVisible }: any) {
+  return (
+    <ScrollView style={styles.screen} showsVerticalScrollIndicator={false}>
+      {/* Header */}
+      <View style={styles.header}>
+        <View style={styles.headerTop}>
+          <MaterialCommunityIcons name="menu" size={24} color={PURPLE} />
+          <Text style={styles.headerTitle}>Nubank</Text>
+          <MaterialCommunityIcons name="bell" size={24} color={TEXT_SECONDARY} />
+        </View>
+      </View>
+
+      {/* Balance Card */}
+      <View style={styles.balanceCard}>
+        <View style={styles.balanceHeader}>
+          <Text style={styles.balanceLabel}>Saldo em conta</Text>
+          <TouchableOpacity onPress={() => setBalanceVisible(!balanceVisible)}>
+            <MaterialCommunityIcons 
+              name={balanceVisible ? "eye" : "eye-off"} 
+              size={20} 
+              color={TEXT_SECONDARY} 
+            />
+          </TouchableOpacity>
+        </View>
+        <Text style={styles.balanceAmount}>
+          {balanceVisible ? 'R$ 12.345,67' : '••••••'}
+        </Text>
+        <Text style={styles.balanceSubtext}>Saldo disponível</Text>
+
+        <View style={styles.balanceDivider} />
+
+        <View style={styles.balanceRow}>
+          <View>
+            <Text style={styles.balanceSmallLabel}>Saldo separado</Text>
+            <Text style={styles.balanceSmallAmount}>{balanceVisible ? 'R$ 5.000,00' : '••••••'}</Text>
+          </View>
+          <View>
+            <Text style={styles.balanceSmallLabel}>Gastos previstos</Text>
+            <Text style={styles.balanceSmallAmount}>{balanceVisible ? 'R$ 1.250,00' : '••••••'}</Text>
+          </View>
+        </View>
+      </View>
+
+      {/* Quick Actions */}
+      <View style={styles.quickActions}>
+        <TouchableOpacity style={styles.actionButton}>
+          <View style={styles.actionIcon}>
+            <MaterialCommunityIcons name="send" size={24} color={PURPLE} />
+          </View>
+          <Text style={styles.actionLabel}>Transferir</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.actionButton}>
+          <View style={styles.actionIcon}>
+            <MaterialCommunityIcons name="qrcode" size={24} color={PURPLE} />
+          </View>
+          <Text style={styles.actionLabel}>Pix</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.actionButton}>
+          <View style={styles.actionIcon}>
+            <MaterialCommunityIcons name="barcode" size={24} color={PURPLE} />
+          </View>
+          <Text style={styles.actionLabel}>Pagar</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.actionButton}>
+          <View style={styles.actionIcon}>
+            <MaterialCommunityIcons name="plus" size={24} color={PURPLE} />
+          </View>
+          <Text style={styles.actionLabel}>Novo</Text>
+        </TouchableOpacity>
+      </View>
+
+      {/* Recent Transactions */}
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Últimas transações</Text>
+        
+        <TransactionItem 
+          icon="shopping"
+          title="Compra no débito"
+          subtitle="Supermercado XYZ"
+          amount="-R$ 150,00"
+          date="Hoje"
+        />
+        <TransactionItem 
+          icon="transfer"
+          title="Transferência recebida"
+          subtitle="João Silva"
+          amount="+R$ 500,00"
+          date="Ontem"
+        />
+        <TransactionItem 
+          icon="bill"
+          title="Pagamento de conta"
+          subtitle="Energia elétrica"
+          amount="-R$ 280,00"
+          date="2 dias atrás"
+        />
+      </View>
+
+      {/* Investments Section */}
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Meus investimentos</Text>
+        
+        <View style={styles.investmentCard}>
+          <View style={styles.investmentHeader}>
+            <MaterialCommunityIcons name="chart-line" size={24} color={PURPLE} />
+            <Text style={styles.investmentTitle}>Tesouro Direto</Text>
+          </View>
+          <Text style={styles.investmentAmount}>R$ 10.000,00</Text>
+          <Text style={styles.investmentReturn}>+5.2% no mês</Text>
+        </View>
+      </View>
+
+      <View style={{ height: 100 }} />
+    </ScrollView>
+  );
+}
+
+function PixScreen() {
+  return (
+    <ScrollView style={styles.screen}>
+      <View style={styles.header}>
+        <Text style={styles.screenTitle}>Pix</Text>
+      </View>
+
+      <View style={styles.section}>
+        <TouchableOpacity style={styles.pixButton}>
+          <MaterialCommunityIcons name="send" size={32} color={PURPLE} />
+          <Text style={styles.pixButtonText}>Enviar</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.pixButton}>
+          <MaterialCommunityIcons name="qrcode" size={32} color={PURPLE} />
+          <Text style={styles.pixButtonText}>Ler QR Code</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.pixButton}>
+          <MaterialCommunityIcons name="clock" size={32} color={PURPLE} />
+          <Text style={styles.pixButtonText}>Pix Agendado</Text>
+        </TouchableOpacity>
+      </View>
+
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Histórico Pix</Text>
+        <TransactionItem 
+          icon="send"
+          title="Pix enviado"
+          subtitle="Maria Silva"
+          amount="-R$ 100,00"
+          date="Hoje"
+        />
+      </View>
+
+      <View style={{ height: 100 }} />
+    </ScrollView>
+  );
+}
+
+function PayScreen() {
+  return (
+    <ScrollView style={styles.screen}>
+      <View style={styles.header}>
+        <Text style={styles.screenTitle}>Pagar</Text>
+      </View>
+
+      <View style={styles.section}>
+        <TouchableOpacity style={styles.payButton}>
+          <MaterialCommunityIcons name="barcode" size={32} color={PURPLE} />
+          <Text style={styles.payButtonText}>Código de barras</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.payButton}>
+          <MaterialCommunityIcons name="bill" size={32} color={PURPLE} />
+          <Text style={styles.payButtonText}>Boleto</Text>
+        </TouchableOpacity>
+      </View>
+
+      <View style={{ height: 100 }} />
+    </ScrollView>
+  );
+}
+
+function CardScreen() {
+  return (
+    <ScrollView style={styles.screen}>
+      <View style={styles.header}>
+        <Text style={styles.screenTitle}>Meu Cartão</Text>
+      </View>
+
+      <View style={styles.creditCard}>
+        <View style={styles.cardTop}>
+          <Text style={styles.cardBrand}>NUBANK</Text>
+          <MaterialCommunityIcons name="wifi" size={20} color={TEXT_PRIMARY} />
+        </View>
+        
+        <View style={styles.cardNumber}>
+          <Text style={styles.cardNumberText}>•••• •••• •••• 1234</Text>
+        </View>
+
+        <View style={styles.cardBottom}>
+          <View>
+            <Text style={styles.cardLabel}>TITULAR</Text>
+            <Text style={styles.cardValue}>SEU NOME</Text>
+          </View>
+          <View>
+            <Text style={styles.cardLabel}>VALIDADE</Text>
+            <Text style={styles.cardValue}>12/26</Text>
+          </View>
+        </View>
+      </View>
+
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Limite do cartão</Text>
+        <View style={styles.limitCard}>
+          <Text style={styles.limitLabel}>Limite disponível</Text>
+          <Text style={styles.limitAmount}>R$ 5.000,00</Text>
+          <View style={styles.limitBar}>
+            <View style={[styles.limitUsed, { width: '40%' }]} />
+          </View>
+          <Text style={styles.limitUsedText}>R$ 2.000,00 de R$ 5.000,00 utilizados</Text>
+        </View>
+      </View>
+
+      <View style={{ height: 100 }} />
+    </ScrollView>
+  );
+}
+
+function InvestScreen() {
+  return (
+    <ScrollView style={styles.screen}>
+      <View style={styles.header}>
+        <Text style={styles.screenTitle}>Investimentos</Text>
+      </View>
+
+      <View style={styles.section}>
+        <View style={styles.investmentCard}>
+          <View style={styles.investmentHeader}>
+            <MaterialCommunityIcons name="chart-line" size={24} color={PURPLE} />
+            <Text style={styles.investmentTitle}>Tesouro Direto</Text>
+          </View>
+          <Text style={styles.investmentAmount}>R$ 10.000,00</Text>
+          <Text style={styles.investmentReturn}>+5.2% no mês</Text>
+        </View>
+
+        <View style={styles.investmentCard}>
+          <View style={styles.investmentHeader}>
+            <MaterialCommunityIcons name="piggy-bank" size={24} color={PURPLE} />
+            <Text style={styles.investmentTitle}>Poupança</Text>
+          </View>
+          <Text style={styles.investmentAmount}>R$ 3.500,00</Text>
+          <Text style={styles.investmentReturn}>+0.5% no mês</Text>
+        </View>
+      </View>
+
+      <View style={{ height: 100 }} />
+    </ScrollView>
+  );
+}
+
+function TransactionItem({ icon, title, subtitle, amount, date }: any) {
+  return (
+    <View style={styles.transactionItem}>
+      <View style={styles.transactionIcon}>
+        <MaterialCommunityIcons name={icon} size={24} color={PURPLE} />
+      </View>
+      <View style={styles.transactionInfo}>
+        <Text style={styles.transactionTitle}>{title}</Text>
+        <Text style={styles.transactionSubtitle}>{subtitle}</Text>
+      </View>
+      <View style={styles.transactionAmount}>
+        <Text style={[styles.transactionValue, { color: amount.startsWith('+') ? '#00D084' : TEXT_PRIMARY }]}>
+          {amount}
+        </Text>
+        <Text style={styles.transactionDate}>{date}</Text>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: DARK_BG,
+  },
+  screen: {
+    flex: 1,
+    backgroundColor: DARK_BG,
+  },
+  header: {
+    paddingHorizontal: 16,
+    paddingVertical: 16,
+  },
+  headerTop: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  headerTitle: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: PURPLE,
+  },
+  screenTitle: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    color: TEXT_PRIMARY,
+  },
+  balanceCard: {
+    marginHorizontal: 16,
+    marginVertical: 16,
+    padding: 20,
+    backgroundColor: CARD_BG,
+    borderRadius: 12,
+  },
+  balanceHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+  balanceLabel: {
+    fontSize: 14,
+    color: TEXT_SECONDARY,
+  },
+  balanceAmount: {
+    fontSize: 32,
+    fontWeight: 'bold',
+    color: TEXT_PRIMARY,
+    marginBottom: 4,
+  },
+  balanceSubtext: {
+    fontSize: 12,
+    color: TEXT_SECONDARY,
+    marginBottom: 16,
+  },
+  balanceDivider: {
+    height: 1,
+    backgroundColor: '#444',
+    marginVertical: 16,
+  },
+  balanceRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  balanceSmallLabel: {
+    fontSize: 12,
+    color: TEXT_SECONDARY,
+    marginBottom: 4,
+  },
+  balanceSmallAmount: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: TEXT_PRIMARY,
+  },
+  quickActions: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    paddingHorizontal: 16,
+    marginVertical: 16,
+  },
+  actionButton: {
+    alignItems: 'center',
+  },
+  actionIcon: {
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    backgroundColor: CARD_BG,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 8,
+  },
+  actionLabel: {
+    fontSize: 12,
+    color: TEXT_PRIMARY,
+    textAlign: 'center',
+  },
+  section: {
+    paddingHorizontal: 16,
+    marginVertical: 16,
+  },
+  sectionTitle: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: TEXT_PRIMARY,
+    marginBottom: 12,
+  },
+  transactionItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: '#333',
+  },
+  transactionIcon: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: CARD_BG,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 12,
+  },
+  transactionInfo: {
+    flex: 1,
+  },
+  transactionTitle: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: TEXT_PRIMARY,
+  },
+  transactionSubtitle: {
+    fontSize: 12,
+    color: TEXT_SECONDARY,
+    marginTop: 2,
+  },
+  transactionAmount: {
+    alignItems: 'flex-end',
+  },
+  transactionValue: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: TEXT_PRIMARY,
+  },
+  transactionDate: {
+    fontSize: 11,
+    color: TEXT_SECONDARY,
+    marginTop: 2,
+  },
+  investmentCard: {
+    padding: 16,
+    backgroundColor: CARD_BG,
+    borderRadius: 12,
+    marginBottom: 12,
+  },
+  investmentHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+  investmentTitle: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: TEXT_PRIMARY,
+    marginLeft: 12,
+  },
+  investmentAmount: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: TEXT_PRIMARY,
+    marginBottom: 4,
+  },
+  investmentReturn: {
+    fontSize: 14,
+    color: '#00D084',
+  },
+  pixButton: {
+    padding: 16,
+    backgroundColor: CARD_BG,
+    borderRadius: 12,
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+  pixButtonText: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: TEXT_PRIMARY,
+    marginTop: 8,
+  },
+  payButton: {
+    padding: 16,
+    backgroundColor: CARD_BG,
+    borderRadius: 12,
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+  payButtonText: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: TEXT_PRIMARY,
+    marginTop: 8,
+  },
+  creditCard: {
+    marginHorizontal: 16,
+    marginVertical: 16,
+    padding: 20,
+    backgroundColor: PURPLE,
+    borderRadius: 16,
+    aspectRatio: 1.6,
+    justifyContent: 'space-between',
+  },
+  cardTop: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  cardBrand: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: TEXT_PRIMARY,
+  },
+  cardNumber: {
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  cardNumberText: {
+    fontSize: 18,
+    fontWeight: '600',
+    color: TEXT_PRIMARY,
+    letterSpacing: 2,
+  },
+  cardBottom: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  cardLabel: {
+    fontSize: 10,
+    color: TEXT_PRIMARY,
+    opacity: 0.7,
+  },
+  cardValue: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: TEXT_PRIMARY,
+    marginTop: 2,
+  },
+  limitCard: {
+    padding: 16,
+    backgroundColor: CARD_BG,
+    borderRadius: 12,
+  },
+  limitLabel: {
+    fontSize: 12,
+    color: TEXT_SECONDARY,
+    marginBottom: 4,
+  },
+  limitAmount: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: TEXT_PRIMARY,
+    marginBottom: 12,
+  },
+  limitBar: {
+    height: 8,
+    backgroundColor: '#333',
+    borderRadius: 4,
+    overflow: 'hidden',
+    marginBottom: 8,
+  },
+  limitUsed: {
+    height: '100%',
+    backgroundColor: PURPLE,
+  },
+  limitUsedText: {
+    fontSize: 12,
+    color: TEXT_SECONDARY,
+  },
+  bottomNav: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    alignItems: 'center',
+    paddingVertical: 12,
+    borderTopWidth: 1,
+    borderTopColor: '#333',
+    backgroundColor: DARK_BG,
+  },
+  navItem: {
+    alignItems: 'center',
+    paddingVertical: 8,
+  },
+  navLabel: {
+    fontSize: 10,
+    marginTop: 4,
+  },
+});
